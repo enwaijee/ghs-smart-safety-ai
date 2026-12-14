@@ -227,7 +227,7 @@ html[dir="ltr"] .nav-link, html[dir="ltr"] .workspace-label, html[dir="ltr"] .cr
   .stats-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .chemical-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
-@media (max-width: 760px) {
+@media (max-width: 1080px) {
   .sidebar { position: fixed; z-index: 8; top: 0; bottom: 0; inset-inline-end: 0; width: min(290px, 82vw); transform: translateX(105%); transition: transform .22s; box-shadow: 0 0 0 100vmax rgba(8,24,38,0); }
   .sidebar.open { transform: translateX(0); box-shadow: 0 12px 34px rgba(0,0,0,.24); }
   .sidebar-close { display: grid; place-items: center; position: absolute; top: 18px; inset-inline-start: 16px; width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.2); border-radius: 9px; background: rgba(255,255,255,.1); color: white; font-size: 24px; line-height: 1; }
