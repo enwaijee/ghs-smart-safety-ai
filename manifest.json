@@ -1,0 +1,14 @@
+{
+  "name": "GHS SMART SAFETY AI",
+  "short_name": "GHS Safety",
+  "description": "منصة دعم السلامة الكيميائية",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fa",
+  "theme_color": "#0f172a",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "./assets/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
