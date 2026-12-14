@@ -1,5 +1,5 @@
-const CACHE_NAME = "ghs-smart-safety-v4";
-const APP_SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./ghs-config.js", "./manifest.json", "./assets/logo.svg"];
+const CACHE_NAME = "ghs-smart-safety-v5";
+const APP_SHELL = ["./", "./index.html", "./styles.css?v=5", "./app.js", "./ghs-config.js", "./manifest.json", "./assets/logo.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)));

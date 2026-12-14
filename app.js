@@ -834,6 +834,7 @@
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && $("#sidebar").classList.contains("open")) closeSidebar();
     });
+    window.addEventListener("orientationchange", closeSidebar);
     $("#vault-button").addEventListener("click", () => {
       if (state.vaultKey) lockVault();
       else openVaultDialog();
