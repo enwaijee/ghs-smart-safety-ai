@@ -1,4 +1,4 @@
-const CACHE_NAME = "ghs-smart-safety-v3";
+const CACHE_NAME = "ghs-smart-safety-v4";
 const APP_SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./ghs-config.js", "./manifest.json", "./assets/logo.svg"];
 
 self.addEventListener("install", (event) => {
