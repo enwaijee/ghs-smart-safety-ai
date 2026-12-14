@@ -409,10 +409,21 @@
   }
   function setView(view) {
     state.view = view;
-    $("#sidebar").classList.remove("open");
+    closeSidebar();
     nav();
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function closeSidebar() {
+    $("#sidebar").classList.remove("open");
+    $("#sidebar-backdrop").classList.remove("visible");
+    $("#menu-toggle").setAttribute("aria-expanded", "false");
+  }
+  function toggleSidebar() {
+    const open = !$("#sidebar").classList.contains("open");
+    $("#sidebar").classList.toggle("open", open);
+    $("#sidebar-backdrop").classList.toggle("visible", open);
+    $("#menu-toggle").setAttribute("aria-expanded", String(open));
   }
   function statsCard(icon, value, title, color = "") {
     return `<article class="stat-card"><div class="stat-info"><span class="stat-label">${title}</span><strong class="stat-value">${value}</strong></div><span class="stat-icon ${color}" aria-hidden="true">${icon}</span></article>`;
@@ -810,12 +821,19 @@
       document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
       $("#language-toggle").textContent = state.lang === "ar" ? "EN" : "ع";
       document.querySelectorAll("[data-i18n]").forEach((node) => { node.textContent = t(node.dataset.i18n); });
+      $("#sidebar-close").setAttribute("aria-label", t("close"));
+      $("#sidebar-backdrop").setAttribute("aria-label", t("close"));
       nav();
       render();
       updateConnectionStatus();
       updateVaultButton();
     });
-    $("#menu-toggle").addEventListener("click", () => $("#sidebar").classList.toggle("open"));
+    $("#menu-toggle").addEventListener("click", toggleSidebar);
+    $("#sidebar-close").addEventListener("click", closeSidebar);
+    $("#sidebar-backdrop").addEventListener("click", closeSidebar);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && $("#sidebar").classList.contains("open")) closeSidebar();
+    });
     $("#vault-button").addEventListener("click", () => {
       if (state.vaultKey) lockVault();
       else openVaultDialog();

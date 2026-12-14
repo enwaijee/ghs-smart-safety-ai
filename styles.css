@@ -58,6 +58,7 @@ button { cursor: pointer; }
 a { color: inherit; }
 .app-shell { min-height: 100vh; display: flex; }
 .sidebar { width: 258px; flex: 0 0 258px; display: flex; flex-direction: column; padding: 27px 17px 18px; background: var(--navy); color: #fff; min-height: 100vh; }
+.sidebar-close, .sidebar-backdrop { display: none; }
 .brand { display: flex; gap: 12px; align-items: center; padding: 0 9px 26px; text-decoration: none; }
 .brand img { width: 46px; height: 46px; background: #fff; border-radius: 14px; padding: 3px; }
 .brand-copy { display: flex; flex-direction: column; letter-spacing: .04em; line-height: 1.15; font-family: Inter, sans-serif; }
@@ -228,7 +229,10 @@ html[dir="ltr"] .nav-link, html[dir="ltr"] .workspace-label, html[dir="ltr"] .cr
 }
 @media (max-width: 760px) {
   .sidebar { position: fixed; z-index: 8; top: 0; bottom: 0; inset-inline-end: 0; width: min(290px, 82vw); transform: translateX(105%); transition: transform .22s; box-shadow: 0 0 0 100vmax rgba(8,24,38,0); }
-  .sidebar.open { transform: translateX(0); box-shadow: 0 0 0 100vmax rgba(8,24,38,.38); }
+  .sidebar.open { transform: translateX(0); box-shadow: 0 12px 34px rgba(0,0,0,.24); }
+  .sidebar-close { display: grid; place-items: center; position: absolute; top: 18px; inset-inline-start: 16px; width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.2); border-radius: 9px; background: rgba(255,255,255,.1); color: white; font-size: 24px; line-height: 1; }
+  .sidebar-backdrop { display: block; position: fixed; z-index: 7; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: rgba(8,24,38,.42); opacity: 0; visibility: hidden; transition: opacity .22s, visibility .22s; }
+  .sidebar-backdrop.visible { opacity: 1; visibility: visible; }
   html[dir="ltr"] .sidebar { inset-inline-end: auto; inset-inline-start: 0; transform: translateX(-105%); }
   html[dir="ltr"] .sidebar.open { transform: translateX(0); }
   .mobile-menu { display: inline-flex; padding: 7px 10px; }
